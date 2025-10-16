@@ -1,0 +1,850 @@
+/* --- VARIABLES DE BASE --- */
+:root {
+    --color-dark-blue: #0A192F; /* Bleu foncé (fond principal) - Technologie, Confiance */
+    --color-accent-blue: #00A6FB; /* Cyan/Bleu vif (Dynamique, CTA) */
+    --color-light-grey: #CCD6F6; /* Texte clair principal */
+    --color-off-white: #F8F8F8; /* Arrière-plan de certaines sections */
+    --color-white: #FFFFFF;
+
+    /* NOUVELLES VARIABLES POUR UN DESIGN SOMBRE COHÉRENT */
+    --color-card-bg: #112240; /* Fond des cartes et du formulaire */
+    --color-input-bg: var(--color-dark-blue); /* Fond des champs de saisie */
+    --color-heading: var(--color-white); /* Couleur des titres et labels */
+    --color-text-primary: var(--color-light-grey);
+    --color-text-secondary: rgba(204, 214, 246, 0.7); /* Pour les sous-titres */
+    --color-border: rgba(204, 214, 246, 0.1); /* Bordure subtile */
+    --color-focus: var(--color-accent-blue);
+    --border-radius: 4px;
+    --shadow-medium: 0 5px 20px rgba(0, 0, 0, 0.4);
+
+    --font-primary: 'Open Sans', sans-serif;
+}
+
+/* --- RÉINITIALISATION GÉNÉRALE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-dark-blue);
+    color: var(--color-light-grey);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-accent-blue);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-light-grey);
+}
+
+h2, h3, h4 {
+    font-weight: 700;
+    color: var(--color-white);
+}
+
+/* --- EN-TÊTE (HEADER) --- */
+.header {
+    background-color: rgba(10, 25, 47, 0.95); /* Fond transparent pour effet haut de gamme */
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 166, 251, 0.1);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-accent-blue);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    color: var(--color-light-grey);
+    font-weight: 400;
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent-blue);
+    left: 50%;
+    bottom: -5px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-cta {
+    background-color: var(--color-accent-blue);
+    color: var(--color-dark-blue);
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.nav-cta:hover {
+    background-color: var(--color-white);
+    color: var(--color-dark-blue);
+}
+
+/* Sélecteur de langue */
+.language-switch a {
+    font-size: 0.9rem;
+    margin-left: 10px;
+}
+.lang-active {
+    font-weight: 600;
+    color: var(--color-accent-blue) !important; /* Force la couleur active */
+}
+.lang-inactive {
+    color: rgba(204, 214, 246, 0.5) !important; /* Moins visible */
+}
+
+/* --- BOUTONS CTA GÉNÉRAUX --- */
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px); /* Effet dynamique */
+}
+
+.primary-cta {
+    background-color: var(--color-accent-blue);
+    color: var(--color-dark-blue);
+    border: 2px solid var(--color-accent-blue);
+}
+.primary-cta:hover {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.secondary-cta {
+    background-color: transparent;
+    color: var(--color-accent-blue);
+    border: 2px solid var(--color-accent-blue);
+}
+.secondary-cta:hover {
+    background-color: var(--color-accent-blue);
+    color: var(--color-dark-blue);
+}
+
+
+/* --- SECTION HÉROS (Le Grand Titre) --- */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    background-image: linear-gradient(rgba(10, 25, 47, 0.8), var(--color-dark-blue));
+}
+
+.tagline {
+    color: var(--color-accent-blue);
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+.hero-title .highlight {
+    color: var(--color-accent-blue);
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin-bottom: 40px;
+    color: var(--color-light-grey);
+}
+
+
+/* --- SECTIONS GÉNÉRALES --- */
+section {
+    padding: 80px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Lignes de séparation subtiles */
+}
+
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--color-accent-blue);
+    margin: 10px auto 0;
+}
+
+
+/* --- SECTION USP --- */
+.usp-section {
+    background-color: var(--color-dark-blue);
+    padding-top: 50px;
+}
+.usp-section .container {
+    display: flex;
+    gap: 30px;
+    text-align: center;
+}
+
+.usp-item {
+    flex: 1;
+    padding: 20px;
+    border: 1px solid rgba(204, 214, 246, 0.1);
+    border-radius: 6px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.usp-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent-blue);
+}
+
+.usp-item h3 {
+    margin-bottom: 15px;
+    color: var(--color-white);
+}
+
+/* --- SECTION SERVICES --- */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--color-card-bg); /* Bleu plus clair pour contraste */
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.service-card:hover {
+    background-color: #17325e; /* Léger changement au survol */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.service-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--color-accent-blue);
+}
+
+.service-card p {
+    margin-bottom: 20px;
+}
+
+/* --- SECTION CTA BANNER --- */
+.cta-banner {
+    background-color: var(--color-card-bg);
+    text-align: center;
+    padding: 60px 0;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.cta-text {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- FOOTER --- */
+.footer {
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    margin-left: 20px;
+    color: var(--color-light-grey);
+    opacity: 0.6;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--color-accent-blue);
+}
+
+/* --- MEDIA QUERIES (Rendre le site responsif) --- */
+@media (max-width: 900px) {
+    .header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .nav {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    .usp-section .container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    .footer .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+/* --- STYLE SPÉCIFIQUE DU FORMULAIRE DEVIS --- */
+
+.form-section {
+    padding: 80px 0;
+}
+
+.intro-text {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.devis-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--color-card-bg); /* Couleur sombre du conteneur de carte */
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / 3;
+}
+
+.devis-form label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.devis-form input,
+.devis-form select,
+.devis-form textarea {
+    padding: 12px;
+    border: 1px solid rgba(204, 214, 246, 0.2);
+    border-radius: 4px;
+    background-color: var(--color-input-bg);
+    color: var(--color-light-grey);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.devis-form input:focus,
+.devis-form select:focus,
+.devis-form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 0 1px var(--color-accent-blue);
+}
+
+.devis-form textarea {
+    resize: vertical;
+}
+
+.required {
+    color: var(--color-accent-blue);
+    font-weight: 700;
+}
+
+.disclaimer {
+    grid-column: 1 / 3;
+    text-align: right;
+    font-size: 0.9rem;
+    color: rgba(204, 214, 246, 0.7);
+}
+
+/* Le bouton CTA dans le formulaire */
+.devis-form .primary-cta {
+    grid-column: 1 / 3;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .devis-form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 15px;
+    }
+    .form-group.full-width,
+    .devis-form .primary-cta,
+    .disclaimer {
+        grid-column: 1 / 2;
+    }
+}
+
+/* --- STYLE SPÉCIFIQUE DE LA PAGE CRÉATION --- */
+.page-intro .intro-text {
+    max-width: 900px;
+    margin: 0 auto 30px;
+}
+
+.creation-process {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.step {
+    background-color: var(--color-accent-blue);
+    color: var(--color-dark-blue);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.arrow {
+    color: var(--color-light-grey);
+    font-size: 1.5rem;
+}
+
+.service-detail {
+    padding: 60px 0;
+}
+
+.service-detail h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--color-white);
+    text-align: center;
+}
+
+.service-desc {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.features-list {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.features-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(204, 214, 246, 0.1);
+}
+
+.features-list li::before {
+    content: "→ ";
+    color: var(--color-accent-blue);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.service-detail .secondary-cta {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.alternate-bg {
+    background-color: var(--color-card-bg); /* Utilisation de la nouvelle variable */
+}
+/* --- STYLE SPÉCIFIQUE DE LA PAGE MAINTENANCE/ÉVOLUTION --- */
+
+.evolution-intro, .faq-section {
+    padding-bottom: 40px;
+}
+.evolution-intro .intro-text {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.evolution-detail {
+    text-align: center;
+}
+
+.service-points {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 50px;
+    justify-content: center;
+}
+
+.point-card {
+    flex: 1;
+    max-width: 350px;
+    padding: 25px;
+    border: 1px solid rgba(0, 166, 251, 0.2);
+    border-radius: 6px;
+    background-color: #0d1e38; /* Léger contraste */
+    transition: all 0.3s ease;
+}
+
+.point-card:hover {
+    box-shadow: 0 0 20px rgba(0, 166, 251, 0.2);
+    transform: translateY(-5px);
+}
+
+.point-card h3 {
+    color: var(--color-accent-blue);
+    margin-bottom: 15px;
+}
+
+.security-note {
+    background-color: var(--color-dark-blue);
+    border-left: 5px solid var(--color-accent-blue);
+    padding: 20px;
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: left;
+    border-radius: 4px;
+}
+
+.security-note h4 {
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+    .service-points {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+/* --- STYLE SPÉCIFIQUE DE LA PAGE FAQ --- */
+
+.faq-list {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.faq-item {
+    background-color: var(--color-card-bg);
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-question {
+    display: block;
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-white);
+    cursor: pointer;
+    transition: color 0.3s ease;
+    user-select: none; /* Empêche la sélection du texte */
+}
+
+.faq-question:hover {
+    color: var(--color-accent-blue);
+}
+
+.faq-answer {
+    padding: 0 20px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-answer p {
+    margin-top: 10px;
+}
+/* ======================================= */
+/* 9. STYLE DE LA SECTION DE QUESTION (FAQ) */
+/* ======================================= */
+
+.question-section {
+    background-color: var(--color-dark-blue); /* Garde le fond sombre */
+    padding: 80px 0; 
+    text-align: center; 
+}
+
+.question-section .section-title {
+    color: var(--color-heading);
+    margin-bottom: 15px;
+    font-size: 2.2em;
+}
+
+.question-section .section-subtitle {
+    color: var(--color-text-secondary);
+    margin-bottom: 50px; 
+    max-width: 700px; 
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.contact-form {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 50px; 
+    background-color: var(--color-card-bg); /* Utilise la couleur sombre des cartes */
+    border-radius: 8px; /* Valeur en dur pour la cohérence */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Ombre cohérente */
+    border: 1px solid var(--color-border); 
+    text-align: left; 
+}
+
+.contact-form .form-group {
+    margin-bottom: 25px; 
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 10px; 
+    font-weight: 700;
+    color: var(--color-white); /* Labels en blanc */
+    font-size: 1.05em;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 15px; 
+    border: 1px solid var(--color-border); 
+    border-radius: var(--border-radius);
+    box-sizing: border-box; 
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Open Sans', sans-serif; 
+    font-size: 1em;
+    color: var(--color-light-grey); /* Texte clair */
+    background-color: var(--color-input-bg); /* Fond des champs sombre */
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--color-focus); 
+    box-shadow: 0 0 0 1px var(--color-focus);
+    outline: none;
+    background-color: #041426; /* Bleu très légèrement plus clair au focus */
+}
+
+.contact-form textarea {
+    min-height: 120px; 
+    resize: vertical;
+}
+
+.contact-form .cta-button {
+    width: auto; 
+    padding: 14px 30px; 
+    font-size: 1.1em; 
+    border-radius: var(--border-radius);
+    display: block; /* Centrer le bouton */
+    margin: 20px auto 0;
+    background-color: #00aeff;
+    color: rgba(0, 0, 0, 0.7);
+     /* Retiré la couleur en dur pour utiliser les couleurs CTA définies */
+}
+
+/* Styles pour les écrans plus petits (Formulaire FAQ) */
+@media (max-width: 768px) {
+    .question-section {
+        padding: 60px 0;
+    }
+    .question-section .section-title {
+        font-size: 1.8em;
+    }
+    .question-section .section-subtitle {
+        margin-bottom: 30px;
+        font-size: 1em;
+    }
+    .contact-form {
+        padding: 25px;
+        margin: 0 15px; 
+    }
+    .contact-form .form-group {
+        margin-bottom: 20px;
+    }
+    .contact-form label {
+        margin-bottom: 6px;
+    }
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form textarea {
+        padding: 10px 12px;
+        font-size: 0.95em;
+    }
+    .contact-form .cta-button {
+        width: 100%; 
+        padding: 12px 20px;     
+        font-size: 1em;
+        /* Retiré la couleur en dur pour utiliser les couleurs CTA définies */
+    }
+}
+/* Fin des styles du formulaire */
+
+
+/* --- NOUVEAUX STYLES SOCIAUX --- */
+
+/* Conteneur des icônes pour le positionnement dans le footer */
+.social-links {
+    display: flex;
+    gap: 15px; /* Espacement entre les icônes */
+    margin-top: 10px; /* Petit espace au-dessus des liens du footer */
+}
+
+.social-links a {
+    color: var(--color-light-grey); /* Couleur de base des icônes */
+    font-size: 1.2rem; /* Taille des icônes */
+    opacity: 0.8;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-accent-blue); /* Couleur vive au survol (technologique) */
+    opacity: 1;
+    transform: translateY(-2px); /* Petit effet de soulèvement au survol */
+}
+
+/* Ajustement pour mobile */
+@media (max-width: 600px) {
+    /* Le .footer .container est déjà défini comme flex-direction: column dans les media queries précédentes, donc nous n'ajoutons que la gestion des liens sociaux ici */
+    .social-links {
+        order: -1; /* Placer les icônes en haut sur mobile */
+        margin-bottom: 10px;
+    }
+}
+/* Le fichier CSS doit se terminer ici. */
+/* --- STYLES SPÉCIFIQUES AUX PAGES LÉGALES (legal.html, cgv.html) --- */
+
+.legal-content, .cgv-content {
+    padding: 80px 0;
+}
+
+.legal-content h3, .cgv-content h3 {
+    font-size: 1.8rem;
+    color: var(--color-accent-blue);
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+.legal-content h4, .cgv-content h4 {
+    font-size: 1.2rem;
+    color: var(--color-white);
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.legal-section {
+    border-left: 3px solid rgba(0, 166, 251, 0.3);
+    padding-left: 20px;
+    margin-bottom: 50px;
+}
+
+.legal-section p {
+    margin-bottom: 15px;
+}
+
+.legal-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+    padding: 15px;
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+}
+
+.legal-nav a {
+    color: var(--color-light-grey);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.legal-nav a:hover {
+    color: var(--color-accent-blue);
+}
+
+.date-cgv {
+    margin-top: 40px;
+    text-align: right;
+    font-style: italic;
+    color: var(--color-text-secondary);
+}

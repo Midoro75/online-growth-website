@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Growth | Merci !</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Les styles spécifiques ont été conservés ici pour éviter de modifier style.css */
+        .merci-section {
+            min-height: 85vh; /* Prend presque toute la hauteur de la fenêtre */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .merci-box {
+            background-color: var(--color-card-bg); /* Couleur sombre de votre thème */
+            padding: 50px;
+            border-radius: 8px;
+            max-width: 650px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--color-border);
+        }
+        .merci-box h2 {
+            color: var(--color-accent-blue); /* Votre couleur vive */
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+        .merci-box p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--color-light-grey);
+        }
+    </style>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+    <div class="container">
+        <h1 class="logo">Online Growth</h1>
+        
+        <nav class="nav">
+            <a href="index.html" class="nav-link" data-translate-key="nav-accueil">Accueil</a>
+            <a href="creation.html" class="nav-link" data-translate-key="nav-creation">Création de Site</a>
+            <a href="maintenance.html" class="nav-link" data-translate-key="nav-maintenance">Évolution & Amélioration</a>
+            <a href="faq.html" class="nav-link" data-translate-key="nav-faq">FAQ</a>
+            <a href="devis.html" class="nav-cta" data-translate-key="nav-devis">Devis Gratuit</a>
+        </nav>
+        
+        <div class="language-switch">
+            <a href="#" onclick="switchLanguage(this, 'fr')">FR</a> | 
+            <a href="#" onclick="switchLanguage(this, 'en')">EN</a>
+        </div>
+    </div>
+    </header>
+
+    <main>
+        <section class="merci-section">
+            <div class="container">
+                <div class="merci-box">
+                    <h2>Merci ! Votre Demande a été Reçue.</h2>
+                    <p>
+                        Votre devis ou votre question a bien été envoyé(e) à l'équipe d'Online Growth. 
+                        Nous vous répondrons personnellement par e-mail dans les plus brefs délais (généralement sous 48 heures).
+                    </p>
+                    <a href="index.html" class="cta-button primary-cta">Retour à l'Accueil</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+    <div class="container">
+        <div class="social-links">
+            <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" target="_blank" aria-label="X (Ancien Twitter)"><i class="fab fa-x-twitter"></i></a>
+        </div>
+        
+        <p><span data-translate-key="footer-copyright">&copy; 2025 Online Growth.</span> <span data-translate-key="footer-copy">Tous droits réservés.</span></p>
+        
+        <div class="footer-links">
+            <a href="legal.html" data-translate-key="legal-link-mentions">Mentions Légales</a>
+            <a href="cgv.html" data-translate-key="legal-link-cgv">CGV</a>
+            <a href="faq.html" data-translate-key="nav-faq">FAQ</a>
+        </div>
+    </div>
+    </footer>
+    
+</body>
+</html>

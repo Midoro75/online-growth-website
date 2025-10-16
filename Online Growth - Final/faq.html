@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate-key="page-title-faq">Online Growth | FAQ - Questions Fréquentes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    </head>
+<body>
+
+    <header class="header">
+    <div class="container">
+        <h1 class="logo">Online Growth</h1>
+        
+        <nav class="nav">
+            <a href="index.html" class="nav-link" data-translate-key="nav-accueil">Accueil</a>
+            <a href="creation.html" class="nav-link" data-translate-key="nav-creation">Création de Site</a>
+            <a href="maintenance.html" class="nav-link" data-translate-key="nav-maintenance">Évolution & Amélioration</a>
+            <a href="faq.html" class="nav-link active" data-translate-key="nav-faq">FAQ</a>
+            <a href="devis.html" class="nav-cta" data-translate-key="nav-devis">Devis Gratuit</a>
+        </nav>
+        
+        <div class="language-switch">
+            <a href="#" onclick="switchLanguage(this, 'fr')">FR</a> | 
+            <a href="#" onclick="switchLanguage(this, 'en')">EN</a>
+        </div>
+    </div>
+    </header>
+
+    <main>
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="section-title" data-translate-key="faq-title">Vos Questions, Nos Réponses</h2>
+                
+                <div class="faq-list">
+
+                    <details class="faq-item" open>
+                        <summary class="faq-question" data-translate-key="faq-q1">Comment proposez-vous des prix inférieurs au marché pour du travail sur mesure ?</summary>
+                        <div class="faq-answer">
+                            <p data-translate-key="faq-a1">
+                                Notre modèle est optimisé. En tant qu'expert travaillant en solo, je n'ai pas les frais de structure (locaux, personnel administratif, marketing intensif) qu'engendrent les agences. Je me concentre uniquement sur la production de **code et de design haut de gamme** et je répercute cette économie directement sur le prix final pour mes clients PME.
+                            </p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question" data-translate-key="faq-q2">Quel est le délai typique pour la création d'un site vitrine ?</summary>
+                        <div class="faq-answer">
+                            <p data-translate-key="faq-a2">
+                                Cela dépend de la complexité, mais pour un site vitrine standard (5 à 8 pages) sur mesure, comptez généralement entre **4 et 6 semaines** à partir de la validation de la maquette. Les projets E-commerce sont plus longs (8-12 semaines). Une estimation précise vous sera donnée lors du devis.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question" data-translate-key="faq-q3">Assurez-vous la maintenance de sécurité après la livraison ?</summary>
+                        <div class="faq-answer">
+                            <p data-translate-key="faq-a3">
+                                Non. Pour maintenir des prix bas, je me concentre sur la création et l'évolution. La **sécurité et les sauvegardes** sont aujourd'hui gérées plus efficacement et à moindre coût par des solutions d'hébergement professionnelles. Je vous fournirai des recommandations claires sur les hébergeurs proposant ces services.
+                            </p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question" data-translate-key="faq-q4">Le prix inclut-il l'hébergement et le nom de domaine ?</summary>
+                        <div class="faq-answer">
+                            <p data-translate-key="faq-a4">
+                                Non, ces coûts sont gérés par vous, mais sont souvent très abordables (environ 50 à 100€ par an). Mon devis couvrira uniquement la **conception, le design et le développement du site**. Je vous assisterai lors de l'achat et de la configuration de ces services essentiels.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question" data-translate-key="faq-q5">Qui est mon interlocuteur si je travaille avec Online Growth ?</summary>
+                        <div class="faq-answer">
+                            <p data-translate-key="faq-a5">
+                                Vous travaillerez directement avec moi, l'unique développeur et concepteur. Cela garantit une communication **fluide**, une **réactivité** maximale et l'assurance que votre projet sera géré par la même personne, du brief initial au lancement final.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+    </main>
+    <section class="question-section section-padding">
+        <div class="container">
+            <h2 class="section-title" data-translate-key="contact-faq-title">Vous avez une autre question ?</h2>
+            <p class="section-subtitle" data-translate-key="contact-faq-subtitle">Remplissez ce formulaire et nous vous répondrons directement par e-mail sous 24h.</p>
+            
+            <form class="contact-form" id="faq-form">
+        
+                <div class="form-group">
+                    <label for="faq-name" data-translate-key="form-label-nom">Nom :*</label>
+                    <input type="text" id="faq-name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="faq-email" data-translate-key="form-label-email">Adresse E-mail :*</label>
+                    <input type="email" id="faq-email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="faq-question" data-translate-key="contact-faq-question">Votre Question :*</label>
+                    <textarea id="faq-question" name="question" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" class="cta-button" data-translate-key="contact-faq-submit">Envoyer Ma Question</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+    <div class="container">
+        <div class="social-links">
+            <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" target="_blank" aria-label="X (Ancien Twitter)"><i class="fab fa-x-twitter"></i></a>
+        </div>
+        
+        <p><span data-translate-key="footer-copyright">&copy; 2025 Online Growth.</span> <span data-translate-key="footer-copy">Tous droits réservés.</span></p>
+        
+        <div class="footer-links">
+            <a href="legal.html" data-translate-key="legal-link-mentions">Mentions Légales</a>
+            <a href="cgv.html" data-translate-key="legal-link-cgv">CGV</a>
+            <a href="faq.html" data-translate-key="nav-faq">FAQ</a>
+        </div>
+    </div>
+    </footer>
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
